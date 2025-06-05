@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banda Solutions</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body { background: #181c24; color: #fff; }
+    .top-nav { background: #232a34; font-size: 0.92rem; padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+    .top-nav a { color: #b5c6e0; margin-right: 1.1rem; text-decoration: none; }
+    .main-nav { background: #181c24; border-bottom: 1px solid #232a34; padding-top: 0.7rem !important; padding-bottom: 0.7rem !important; }
+    .main-nav .logo { font-size: 1.7rem; font-weight: bold; color: #f6821f; letter-spacing: 1px; }
+    .main-nav .logo span { color: #3ca0e7; }
+    .main-nav .nav-link { color: #fff; margin-right: 1.1rem; font-weight: 500; font-size: 1rem; padding: 0 0.2rem; }
+    .main-nav .nav-link:last-child { margin-right: 0; }
+    .main-nav .nav-link:hover { color: #f6821f; }
+    .search-box { width: 270px; }
+    .carousel-container { position: relative; }
+    .movie-carousel { display: flex; overflow-x: auto; gap: 1.5rem; padding-bottom: 1rem; scrollbar-width: none; }
+    .movie-carousel::-webkit-scrollbar { display: none; }
+    .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: #232a34; border: none; color: #fff; font-size: 2rem; z-index: 2; width: 40px; height: 60px; opacity: 0.8; }
+    .carousel-arrow.left { left: -20px; }
+    .carousel-arrow.right { right: -20px; }
+    .movie-card { min-width: 160px; background: #232a34; border-radius: 8px; }
+    .movie-card img { border-radius: 8px 8px 0 0; }
+    .movie-title { font-size: 1rem; font-weight: 600; margin-top: 0.5rem; }
+    .see-all { color: #3ca0e7; font-size: 0.95rem; text-decoration: none; margin-left: 0.5rem; }
+    .see-all:hover { text-decoration: underline; }
+    .promo-arrow {
+      background: #232a34;
+      border: none;
+      color: #b5c6e0;
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .promo-arrow:hover {
+      background: #3ca0e7;
+      color: #fff;
+    }
+    .promo-icon {
+      background: #8d5fd3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      margin-right: 8px;
+    }
+    .promo-dot {
+      width: 8px;
+      height: 8px;
+      background: #b5c6e0;
+      border-radius: 50%;
+      margin: 0 3px;
+      display: inline-block;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .promo-dot.active {
+      opacity: 1;
+      background: #b5c6e0;
+    }
+    .contact-info-box {
+      background: #232a34;
+      color: #fff;
+      padding: 20px 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px 0 rgba(0,0,0,0.18);
+      min-width: 260px;
+      max-width: 340px;
+      font-size: 1rem;
+      margin-left: 0;
+      margin-bottom: 0;
+    }
+    .contact-info-box i {
+      font-size: 1.1rem;
+      vertical-align: middle;
+    }
+    @media (max-width: 600px) {
+      .contact-info-box {
+        position: static;
+        margin: 20px auto 0 auto;
+        display: block;
+        min-width: unset;
+        width: 95%;
+      }
+    }
+    @media (min-width: 768px) {
+      .contact-info-box {
+        margin-left: 24px;
+        margin-bottom: 24px;
+      }
+    }
+    .expense-tracker-small {
+      transform: scale(0.5);
+      transform-origin: top left;
+      margin-right: -40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav py-2 px-4 d-flex justify-content-end align-items-center">
+    <a href="#">Gift Cards</a>
+    <a href="#">Offers</a>
+    <a href="#">Watch Peacock</a>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav px-4 py-3 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+      <span class="logo me-3">
+        <img src="icon.png" alt="Logo" style="height:32px;width:32px;vertical-align:middle;margin-right:8px;">
+        BANDA<span>SOLUTIONS</span>
+      </span>
+      <form class="d-flex align-items-center search-box ms-3">
+        <input class="form-control me-2" type="search" placeholder="Search by city, state, zip or movie" aria-label="Search">
+        <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+    <div>
+      <a class="nav-link d-inline" href="#contact-info">Contact Us</a>
+      <a class="nav-link d-inline" href="#">Web apps</a>
+      <a class="nav-link d-inline" href="#">About Us</a>
+      <a class="nav-link d-inline" href="#">Android apps</a>
+      <a class="nav-link d-inline" href="#">Tech News</a>
+      <a class="nav-link d-inline" href="#">Sign In/Join</a>
+    </div>
+  </nav>
+
+  <!-- Offer Banner -->
+  <div class="container-fluid py-3" style="background: #1d222b; border-bottom: 1px solid #232a34;">
+    <div class="d-flex flex-column align-items-center position-relative" style="max-width: 700px; margin: 0 auto;">
+      <div class="position-relative w-100 d-flex justify-content-center align-items-center mb-1">
+        <button id="promoLeft" class="promo-arrow position-absolute start-0" style="left:0;" onclick="scrollPromo(-1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="mx-auto" style="padding: 0 60px; text-align: center;">
+          <span class="promo-icon d-inline-flex align-items-center justify-content-center me-2">
+            <i class="bi bi-gift" style="font-size: 1.5rem;"></i>
+          </span>
+          <span>
+            <span id="promoTitle" class="fw-bold" style="color:#3ca0e7;"></span><br>
+            <span id="promoText" style="color:#fff;"></span>
+          </span>
+        </div>
+        <button id="promoRight" class="promo-arrow position-absolute end-0" style="right:0;" onclick="scrollPromo(1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+      <div class="d-flex justify-content-center align-items-center mt-1">
+        <div id="promoDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Promotion data for coming soon movies
+    const promos = [
+      {
+        title: "Data Extraction Is At a Finger Snap",
+        text: "Get you desired data dump files at reasonable price!"
+      },
+      {
+        title: "Sulution For Your Data Needs",
+        text: "Get your data extraction done with our expert team."
+      },
+      {
+        title: "We Helps in resource hiring",
+        text: "Utilize our hiring expertize for your need!"
+      },
+      {
+        title: "Custom Software Development",
+        text: "Get your custom software development done with us."
+      },
+      {
+        title: "Technical training",
+        text: "We provide technical training for your team."
+      },
+      {
+        title: "AI and Cloud Solutions",
+        text: "Leverage AI and cloud solutions for your business."
+      },
+      {
+        title: "Tailored IT Solutions",
+        text: "Get tailored IT solutions for your business needs."
+      },
+      {
+        title: "join us",
+        text: "Meet our hands to reach edges."
+      }
+    ];
+
+    let promoIndex = 0;
+
+    function renderPromo() {
+      document.getElementById('promoTitle').textContent = promos[promoIndex].title;
+      document.getElementById('promoText').textContent = promos[promoIndex].text;
+
+      // Render dots
+      const dots = promos.map((_, idx) =>
+        `<span class="promo-dot${idx === promoIndex ? ' active' : ''}"></span>`
+      ).join('');
+      document.getElementById('promoDots').innerHTML = dots;
+    }
+
+    function scrollPromo(direction) {
+      promoIndex += direction;
+      if (promoIndex < 0) promoIndex = 0;
+      if (promoIndex >= promos.length) promoIndex = promos.length - 1;
+      renderPromo();
+    }
+
+    // Allow clicking dots to jump to promo
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('promo-dot')) {
+        const idx = Array.from(document.getElementById('promoDots').children).indexOf(e.target);
+        if (idx !== -1) {
+          promoIndex = idx;
+          renderPromo();
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', renderPromo);
+  </script>
+
+  <!-- APPS IN PLAYSTORE Header -->
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h4 class="fw-bold mb-0">APPS IN PLAYSTORE</h4>
+      <a href="#" class="see-all">SEE ALL APPS</a>
+    </div>
+    <!-- Carousel -->
+    <div class="carousel-container">
+      <button class="carousel-arrow left" onclick="scrollCarousel(-1)"><i class="bi bi-chevron-left"></i></button>
+      <div class="movie-carousel" id="movieCarousel">
+        <!-- Example static app cards -->
+        <div class="movie-card">
+          <a href="https://play.google.com/store/apps/details?id=com.ban.toss&hl=en" target="_blank">
+            <img src="images/Toss.png" alt="Toss Android App" class="img-fluid">
+          </a>
+          <div class="p-2">
+            <div class="movie-title">Toss Android App (2024)</div>
+          </div>
+        </div>
+        <div class="movie-card">
+          <a href="https://play.google.com/store/apps/details?id=com.ban.srisathyasai" target="_blank">
+            <img src="images/SriSh.png" alt="Sri Sai Android App" class="img-fluid">
+          </a>
+          <div class="p-2">
+            <div class="movie-title">Sri Sai Android App (2024)</div>
+          </div>
+        </div>
+        <div class="movie-card">
+          <a href="https://play.google.com/store/apps/details?id=com.ban.slate" target="_blank">
+            <img src="images/Slate.png" alt="Slate Android App" class="img-fluid">
+          </a>
+          <div class="p-2">
+            <div class="movie-title">Slate Android App (2024)</div>
+          </div>
+        </div>
+        <div class="movie-card">
+          <a href="https://play.google.com/store/apps/details?id=com.ban.androidsensors" target="_blank">
+            <img src="images/Sensors.png" alt="Sensors Android App" class="img-fluid">
+          </a>
+          <div class="p-2">
+            <div class="movie-title">Sensors Android App (2023)</div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow right" onclick="scrollCarousel(1)"><i class="bi bi-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Coming Soon to PLAYSTORE Header -->
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h4 class="fw-bold mb-0">COMING SOON TO PLAYSTORE</h4>
+    </div>
+    <!-- Carousel -->
+    <div class="carousel-container d-flex align-items-start">
+      <button class="carousel-arrow left" onclick="scrollComingSoon(-1)">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <div class="movie-carousel flex-grow-1" id="comingSoonCarousel">
+        <!-- Example static coming soon card -->
+        <div class="movie-card expense-tracker-small">
+          <a href="https://play.google.com/store/apps/details?id=com.ban.expensetracker" target="_blank">
+            <img src="Comings/Expense Tracker.png" alt="Expense Tracker Android App" class="img-fluid">
+          </a>
+          <div class="p-2">
+            <div class="movie-title">Expense Tracker Android App (2023)</div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow right" onclick="scrollComingSoon(1)">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mx-auto text-center" style="min-width:280px;max-width:340px;">
+    <div id="contact-info" class="contact-info-box">
+      <div class="fw-bold mb-2" style="font-size:1.15rem;">Contact Info</div>
+      <div class="mb-1">
+        <i class="bi bi-telephone-fill me-2" style="color:#f6821f;"></i>
+        +91 8553077159
+      </div>
+      <div class="mb-1">
+        <i class="bi bi-envelope-fill me-2" style="color:#3ca0e7;"></i>
+        <a href="mailto:ramanaram022020@gmail.com" style="color:#b5c6e0;text-decoration:none;">ramanaram022020@gmail.com</a>
+      </div>
+      <div class="mb-1">
+        <i class="bi bi-building me-2" style="color:#3ca0e7;"></i>
+        BANDA SOLUTIONS PVT LTD
+      </div>
+      <div>
+        <i class="bi bi-geo-alt-fill me-2" style="color:#8d5fd3;"></i>
+        Head Office: SLN PARK, #302, Neeladri Nagar,<br>
+        Electronic city Phase-I, Bangalore-560106
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollCarousel(direction) {
+      const carousel = document.getElementById('movieCarousel');
+      const scrollAmount = 300;
+      carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+    function scrollComingSoon(direction) {
+      const carousel = document.getElementById('comingSoonCarousel');
+      const scrollAmount = 300;
+      carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

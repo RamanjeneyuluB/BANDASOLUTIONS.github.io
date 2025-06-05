@@ -1,0 +1,6 @@
+.card-img-top {
+  height: 250px;
+  object-fit: cover;
+}
+
+.main-nav .nav-link:hover { color: #f6821f; }
